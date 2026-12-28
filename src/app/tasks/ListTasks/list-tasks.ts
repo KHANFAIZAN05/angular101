@@ -1,14 +1,15 @@
-import { Component, computed, input, output } from '@angular/core';
-import { TaskModel } from '../TaskModel';
+import { Component, inject } from '@angular/core';
+import { TaskService } from '../task.service';
+import { TitleCasePipe, DatePipe } from '@angular/common';
 
 @Component({
     selector: 'app-list-tasks',
     templateUrl: './list-tasks.html',
+    imports: [TitleCasePipe , DatePipe],
     styleUrls: ['./list-tasks.css'],
 })
 export class ListTasks {
-    tasks = input.required<TaskModel[]>();
-    removed = output<string>();
 
-    protected readonly taskCount = computed(() => this.tasks().length);
+    // Injects the TaskService to manage tasks
+    protected readonly taskService = inject(TaskService);
 }

@@ -1,7 +1,7 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, computed, inject } from '@angular/core';
 import { AddTask } from './AddTask/add-task';
 import { ListTasks } from './ListTasks/list-tasks';
-import { TaskModel } from './TaskModel';
+import { TaskService } from './task.service';
 
 @Component({
   selector: 'app-task-card',
@@ -10,33 +10,19 @@ import { TaskModel } from './TaskModel';
   styleUrl: './tasks.css',
 })
 export class TaskCard {
+  
+  // Injects the TaskService to manage tasks
+  private readonly taskService = inject(TaskService);
 
-  protected readonly title = signal('learn-angular-101');
-  protected readonly tasks = signal<TaskModel[]>([]);
-
-  protected addTask(title: string) {
-    if (!title) {
-      return;
-    }
-    const newTask: TaskModel = {
-      id: crypto.randomUUID(),
-      title: title,
-      completed: false,
-    };
-    this.tasks.update((list) => [...list, newTask]);
+  protected addTask(title: string): void {
+    this.taskService.addTask(title);
   }
 
-  protected clearTasks() {
-    if (this.tasks().length === 0) {
-      return;
-    }
-    this.tasks.set([]);
+  public clearTasks(): void {
+    this.taskService.clearTasks();
   }
 
-  protected removeTask(id: string) {
-    if (this.tasks().length === 0) {
-      return;
-    }
-    this.tasks.update((list) => list.filter((t) => t.id !== id));
+  public removeTask(id: string): void {
+    this.taskService.removeTask(id);
   }
-}
+}

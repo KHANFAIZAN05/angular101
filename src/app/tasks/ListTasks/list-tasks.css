@@ -31,8 +31,9 @@
 
 .task-item-content {
   display: flex;
+  flex: 1;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.75rem;
   min-width: 0;
 }
 
@@ -41,14 +42,45 @@
   height: 8px;
   border-radius: 50%;
   background-color: var(--brand-bright);
+  box-shadow: 0 0 0 3px var(--brand-ring);
   flex-shrink: 0;
+}
+
+.task-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
 }
 
 .task-item-title {
   color: var(--text-primary);
   font-size: 0.96rem;
   font-weight: 600;
+  line-height: 1.3;
   word-break: break-word;
+}
+
+.task-item-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.task-item-date svg {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.task-item:hover .task-item-date {
+  color: var(--text-secondary);
 }
 
 .task-footer {
@@ -70,4 +102,4 @@
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
-}
+}
