@@ -1,0 +1,28 @@
+<div class="task-list">
+  @if (taskCount() > 0) {
+    <div class="task-items">
+      @for (item of tasks(); track item.id) {
+        <div class="task-item">
+          <div class="task-item-content">
+            <span class="task-item-dot" aria-hidden="true"></span>
+            <span class="task-item-title">{{ item.title }}</span>
+          </div>
+          <button
+            type="button"
+            class="di-btn di-btn-danger"
+            (click)="removed.emit(item.id)"
+          >
+            Remove
+          </button>
+        </div>
+      }
+    </div>
+  } @else {
+    <p class="di-empty-hint">No tasks available</p>
+  }
+
+  <div class="task-footer">
+    <span class="di-hint">Total tasks</span>
+    <span class="task-count-pill">{{ taskCount() }}</span>
+  </div>
+</div>

@@ -1,1 +1,517 @@
-/* You can add global styles to this file, and also import other style files */
+/* ============================================================
+   LearnAngular101 — Coddy.tech-inspired matte theme
+   Matches DocumentIntelligence UI palette & component tokens
+   Default: dark charcoal (#252627) with optional light toggle
+   ============================================================ */
+
+:root,
+[data-theme="dark"] {
+  --bg-primary: #252627;
+  --bg-band: #303030;
+  --bg-card: #2d2e2f;
+  --bg-recessed: #1e1e1e;
+  --bg-topbar: #252627;
+  --bg-hover: rgba(255, 255, 255, 0.05);
+  --bg-subtle: rgba(255, 255, 255, 0.04);
+
+  --border-color: #3b3e41;
+  --border-strong: #494d50;
+  --border-subtle: #424548;
+
+  --brand-primary: #1b78a0;
+  --brand-primary-hover: #2188b5;
+  --brand-primary-lip: #264d73;
+  --brand-bright: #34b4e4;
+  --brand-tint: #0e4a66;
+  --brand-ring: rgba(52, 180, 228, 0.25);
+
+  --success: #00ab72;
+  --success-bg: rgba(0, 171, 114, 0.14);
+  --warning: #e8a317;
+  --warning-bg: rgba(232, 163, 23, 0.14);
+  --danger: #ff6b6b;
+  --danger-bg: rgba(255, 107, 107, 0.13);
+
+  --text-primary: rgba(255, 255, 255, 0.87);
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-muted: rgba(255, 255, 255, 0.45);
+  --text-on-brand: #ffffff;
+
+  --shadow-window: 0 25px 50px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --font-display: "Varela Round", "Nunito", system-ui, -apple-system, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f4f6f8;
+  --bg-band: #eaedf0;
+  --bg-card: #ffffff;
+  --bg-recessed: #f8fafb;
+  --bg-topbar: #ffffff;
+  --bg-hover: rgba(0, 0, 0, 0.04);
+  --bg-subtle: rgba(0, 0, 0, 0.03);
+
+  --border-color: #d6dbe0;
+  --border-strong: #c2c9d1;
+  --border-subtle: #e1e5ea;
+
+  --brand-primary: #1b78a0;
+  --brand-primary-hover: #176a8f;
+  --brand-primary-lip: #14506d;
+  --brand-bright: #0d82b0;
+  --brand-tint: #e0f2fa;
+  --brand-ring: rgba(27, 120, 160, 0.22);
+
+  --success: #008c5d;
+  --success-bg: rgba(0, 140, 93, 0.11);
+  --warning: #b87b00;
+  --warning-bg: rgba(232, 163, 23, 0.14);
+  --danger: #d64545;
+  --danger-bg: rgba(214, 69, 69, 0.1);
+
+  --text-primary: #1d2226;
+  --text-secondary: #525c66;
+  --text-muted: #6c7782;
+  --text-on-brand: #ffffff;
+
+  --shadow-window: 0 20px 40px -15px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- Sticky Topbar ---------- */
+.di-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  height: 58px;
+  background-color: var(--bg-topbar);
+  box-shadow: 0 2px 0 var(--border-color);
+  display: flex;
+  align-items: center;
+}
+
+.di-topbar-inner {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.di-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.di-brand:hover {
+  color: var(--brand-bright);
+}
+
+.di-brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background-color: var(--brand-tint);
+  border: 1.6px solid var(--brand-primary);
+  color: var(--brand-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.di-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.di-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-color: var(--bg-card);
+  border: 1.6px solid var(--border-color);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.di-icon-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+/* ---------- Main Workspace ---------- */
+.di-main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.di-hero {
+  margin-bottom: 1.75rem;
+}
+
+.di-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--brand-tint);
+  color: var(--brand-bright);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+}
+
+.di-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.35rem;
+  color: var(--text-primary);
+}
+
+.di-hero p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+/* ---------- Cards & Windowed Panels ---------- */
+.di-card {
+  background-color: var(--bg-card);
+  border: 1.6px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.di-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.di-card-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.di-window {
+  background-color: var(--bg-card);
+  border: 1.6px solid var(--border-color);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-window);
+  margin-bottom: 1.25rem;
+}
+
+.di-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1.25rem;
+  background-color: var(--bg-card);
+  border-bottom: 1.6px solid var(--border-color);
+  flex-wrap: wrap;
+}
+
+.di-window-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.di-window-dots {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.di-window-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--border-strong);
+}
+
+.di-window-filename {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 440px;
+}
+
+.di-window-body {
+  background-color: var(--bg-recessed);
+  padding: 1.35rem 1.5rem;
+}
+
+/* ---------- Buttons (Coddy tactile depth) ---------- */
+.di-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 42px;
+  padding: 0 1.2rem;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.92rem;
+  border: 1.6px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.08s ease;
+}
+
+.di-btn-primary {
+  background-color: var(--brand-primary);
+  color: var(--text-on-brand);
+  box-shadow: 0 4px 0 var(--brand-primary-lip);
+}
+
+.di-btn-primary:hover {
+  background-color: var(--brand-primary-hover);
+  color: var(--text-on-brand);
+}
+
+.di-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--brand-primary-lip);
+}
+
+.di-btn-secondary {
+  height: 34px;
+  padding: 0 0.85rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.di-btn-secondary:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.di-btn-danger {
+  height: 32px;
+  padding: 0 0.8rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  background-color: var(--danger-bg);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.di-btn-danger:hover {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+
+.di-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.di-btn:focus-visible,
+.di-input:focus-visible,
+.di-icon-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--brand-ring);
+}
+
+/* ---------- Inputs ---------- */
+.di-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 0.95rem;
+  border-radius: 10px;
+  background-color: var(--bg-recessed);
+  border: 1.6px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.di-input::placeholder {
+  color: var(--text-muted);
+}
+
+.di-input:focus {
+  outline: none;
+  border-color: var(--brand-bright);
+  box-shadow: 0 0 0 3px var(--brand-ring);
+}
+
+.di-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.95rem;
+  flex-wrap: wrap;
+}
+
+.di-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Status Badge (Coddy LIVE pill style) ---------- */
+.di-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border: 1.2px solid transparent;
+}
+
+.di-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.di-status--completed {
+  background-color: var(--success-bg);
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.di-status--pending {
+  background-color: var(--warning-bg);
+  color: var(--warning);
+  border-color: var(--warning);
+}
+
+/* ---------- Empty State ---------- */
+.di-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.di-empty-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: var(--bg-card);
+  border: 1.6px solid var(--border-color);
+  color: var(--brand-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+}
+
+.di-empty-hint {
+  text-align: center;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+/* ---------- Footer ---------- */
+.di-footer {
+  border-top: 1.6px solid var(--border-color);
+  padding: 1rem 1.25rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* ---------- Utility ---------- */
+.di-flex-center {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .di-card,
+  .di-window-body {
+    padding: 1rem;
+  }
+
+  .di-window-filename {
+    max-width: 190px;
+  }
+}

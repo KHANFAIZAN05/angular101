@@ -1,0 +1,55 @@
+<section class="di-card">
+  <div class="di-card-header">
+    <h2 class="di-card-title">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand-bright)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="8" x2="12" y2="16" />
+        <line x1="8" y1="12" x2="16" y2="12" />
+      </svg>
+      Add Task
+    </h2>
+    <span class="di-hint">Keep entries short and actionable</span>
+  </div>
+  <app-add-task (taskAdded)="addTask($event)" />
+</section>
+
+@if (tasks().length > 0) {
+  <section class="di-window">
+    <div class="di-window-bar">
+      <div class="di-window-title-group">
+        <span class="di-window-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <svg class="tasks-window-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--brand-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 11l3 3L22 4" />
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+        </svg>
+        <span class="di-window-filename">tasks.list</span>
+      </div>
+
+      <div class="di-flex-center">
+        <span class="di-status di-status--completed">
+          <span class="di-status-dot" aria-hidden="true"></span>
+          <span>{{ tasks().length }} {{ tasks().length === 1 ? 'task' : 'tasks' }}</span>
+        </span>
+        <button type="button" class="di-btn di-btn-secondary" (click)="clearTasks()">Clear Tasks</button>
+      </div>
+    </div>
+
+    <div class="di-window-body">
+      <app-list-tasks [tasks]="tasks()" (removed)="removeTask($event)" />
+    </div>
+  </section>
+} @else {
+  <div class="di-empty-state">
+    <span class="di-empty-icon" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="9" y1="13" x2="15" y2="13" />
+        <line x1="9" y1="17" x2="13" y2="17" />
+      </svg>
+    </span>
+    <p class="di-empty-hint">No tasks available yet. Add your first task above to get started.</p>
+  </div>
+}

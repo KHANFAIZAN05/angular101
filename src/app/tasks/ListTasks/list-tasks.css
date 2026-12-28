@@ -1,0 +1,73 @@
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.task-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.05rem;
+  border-radius: 12px;
+  background-color: var(--bg-card);
+  border: 1.6px solid var(--border-color);
+  border-left: 4px solid var(--brand-bright);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.task-item:hover {
+  border-color: var(--border-strong);
+  border-left-color: var(--brand-bright);
+  background-color: var(--bg-band);
+}
+
+.task-item-content {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.task-item-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--brand-bright);
+  flex-shrink: 0;
+}
+
+.task-item-title {
+  color: var(--text-primary);
+  font-size: 0.96rem;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.task-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.task-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.6rem;
+  border-radius: 8px;
+  background-color: var(--brand-tint);
+  border: 1px solid var(--brand-primary);
+  color: var(--brand-bright);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
