@@ -2,7 +2,7 @@
   @if (taskService.getTaskList().length > 0) {
   <div class="task-items">
     @for (item of taskService.getTaskList(); track item.id) {
-    <div class="task-item">
+    <div class="task-item" [class.is-completed]="item.completed">
       <div class="task-item-content">
         <span class="task-item-dot" aria-hidden="true"></span>
         <div class="task-item-text">
@@ -18,9 +18,23 @@
           </time>
         </div>
       </div>
-      <button type="button" class="di-btn di-btn-danger" (click)="taskService.removeTask(item.id)">
-        Remove
-      </button>
+      <div class="task-item-actions">
+        <button
+          type="button"
+          class="di-status task-item-status"
+          [class.di-status--completed]="item.completed"
+          [class.di-status--pending]="!item.completed"
+          [attr.aria-pressed]="item.completed"
+          title="Toggle task status"
+          (click)="taskService.toggleTask(item.id)"
+        >
+          <span class="di-status-dot" aria-hidden="true"></span>
+          {{ item.completed | taskStatus | uppercase }}
+        </button>
+        <button type="button" class="di-btn di-btn-danger" (click)="taskService.removeTask(item.id)">
+          Remove
+        </button>
+      </div>
     </div>
     }
   </div>

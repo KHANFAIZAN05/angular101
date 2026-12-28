@@ -41,6 +41,13 @@ export class TaskService {
         this._tasks.set([]);
     }
 
+    // Toggles a task's completed state by its ID
+    public toggleTask(id: string): void {
+        this._tasks.update((list) =>
+            list.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t))
+        );
+    }
+
     // Removes a task from the list by its ID
     public removeTask(id: string): void {
         if (this.tasks().length === 0) {
