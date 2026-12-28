@@ -1,5 +1,7 @@
 # LearnAngular101
 
+**Live Demo:** [https://khanfaizan05.github.io/angular101/](https://khanfaizan05.github.io/angular101/)
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
 
 ## Development server
