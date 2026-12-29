@@ -1,0 +1,35 @@
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h1>Docs</h1>
+      <p class="muted">Filter syncs to <code>?q=</code></p>
+    </div>
+    <span class="badge">{{ filteredDocs().length }} / {{ docsService.docs().length }}</span>
+  </div>
+
+  <input
+    type="search"
+    class="search"
+    placeholder="Search docs..."
+    aria-label="Filter documents"
+    [value]="q() ?? ''"
+    (input)="onSearch($event)"
+  />
+
+  <ul class="list">
+    @for (doc of filteredDocs(); track doc.id) {
+    <li class="list-item">
+      <div class="list-item-main">
+        <div class="row">
+          <span class="list-item-title">{{ doc.title }}</span>
+          <span class="badge">{{ doc.category }}</span>
+        </div>
+        <span class="list-item-sub">{{ doc.summary }}</span>
+      </div>
+      <a class="btn" [routerLink]="['/docs', doc.id]">Open</a>
+    </li>
+    } @empty {
+    <li class="empty">No docs match "{{ q() }}".</li>
+    }
+  </ul>
+</section>

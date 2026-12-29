@@ -1,0 +1,27 @@
+<section class="card">
+  <a class="back-link" routerLink="/docs">&larr; Back to Docs</a>
+
+  @if (doc(); as current) {
+  <div class="row" style="margin-bottom: 0.5rem;">
+    <span class="badge">{{ current.category }}</span>
+    <span class="muted">#{{ current.id }}</span>
+  </div>
+  <h1>{{ current.title }}</h1>
+  <p class="doc-body">{{ current.summary }}</p>
+
+  <div class="row">
+    @if (prevDoc(); as prev) {
+    <a class="btn" [routerLink]="['/docs', prev.id]">&larr; {{ prev.title }}</a>
+    }
+    @if (nextDoc(); as next) {
+    <a class="btn" [routerLink]="['/docs', next.id]">{{ next.title }} &rarr;</a>
+    }
+  </div>
+  } @else {
+  <div class="empty">
+    <h3>Document not found</h3>
+    <p class="muted" style="margin: 0.35rem 0 1rem;">No document with ID "{{ id() }}".</p>
+    <a class="btn btn-primary" routerLink="/docs">Back to Docs</a>
+  </div>
+  }
+</section>

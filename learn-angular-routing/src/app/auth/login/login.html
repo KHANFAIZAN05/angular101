@@ -1,0 +1,16 @@
+<section class="card">
+  <h1>Select Role</h1>
+  <p class="muted" style="margin-bottom: 1.1rem;">Current role: <strong>{{ auth.role() }}</strong></p>
+
+  @if (returnUrl(); as target) {
+  <div class="notice">
+    Sign in as <strong>admin</strong> to open <code>{{ target }}</code>.
+  </div>
+  }
+
+  <div class="row">
+    <button type="button" class="btn" (click)="signInAs('guest')">Guest</button>
+    <button type="button" class="btn" (click)="signInAs('user')">User</button>
+    <button type="button" class="btn btn-primary" (click)="signInAs('admin')">Admin</button>
+  </div>
+</section>

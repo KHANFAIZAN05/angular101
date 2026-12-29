@@ -1,0 +1,14 @@
+<div class="card-header">
+  <div>
+    <h3>Security</h3>
+    <p class="muted">Guard: <code>adminOnlyMatch</code></p>
+  </div>
+  <span class="badge" [class.badge--success]="canAccessAdmin()" [class.badge--warning]="!canAccessAdmin()">
+    {{ canAccessAdmin() ? 'Unlocked' : 'Locked' }}
+  </span>
+</div>
+
+<div class="row">
+  <a class="btn" routerLink="/admin">Test /admin</a>
+  <a class="btn btn-primary" routerLink="/login">Switch Role</a>
+</div>

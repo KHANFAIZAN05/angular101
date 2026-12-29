@@ -1,0 +1,13 @@
+<section class="card">
+  <h1>Settings</h1>
+  <p class="muted">Manage profile and route access.</p>
+
+  <nav class="tabs" aria-label="Settings sections">
+    <a routerLink="profile" routerLinkActive="active" ariaCurrentWhenActive="page">Profile</a>
+    <a routerLink="security" routerLinkActive="active" ariaCurrentWhenActive="page">Security</a>
+  </nav>
+
+  <div class="inner-panel">
+    <router-outlet />
+  </div>
+</section>

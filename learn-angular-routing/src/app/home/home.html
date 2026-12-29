@@ -1,0 +1,229 @@
+<section class="home-hero card">
+  <div class="home-hero-copy">
+    <span class="badge" style="margin-bottom: 0.85rem;">
+      <span class="role-dot" aria-hidden="true"></span>
+      RouteLab
+    </span>
+    <h1>Angular Routing, Visualized.</h1>
+    <p class="muted" style="margin-bottom: 1.5rem;">
+      Lazy chunks, query params, nested outlets &amp; guards.
+    </p>
+    <div class="row">
+      <a class="btn btn-primary" routerLink="/docs">Open Docs</a>
+      <a class="btn" routerLink="/login">Role: {{ auth.role() }}</a>
+    </div>
+  </div>
+
+  <div class="home-hero-art" aria-hidden="true">
+    <svg viewBox="0 0 460 270" fill="none" xmlns="http://www.w3.org/2000/svg" class="router-svg">
+      <!-- Orbit rings -->
+      <circle cx="106" cy="135" r="76" stroke="var(--border-subtle)" stroke-width="1.2" stroke-dasharray="4 6" />
+      <circle cx="106" cy="135" r="108" stroke="var(--border-subtle)" stroke-width="1" opacity="0.55" />
+
+      <!-- Connector paths -->
+      <path d="M148 135 C 205 135, 200 50, 268 50" stroke="var(--brand-primary)" stroke-width="2.2" />
+      <path d="M148 135 C 205 135, 200 135, 268 135" stroke="var(--brand-primary)" stroke-width="2.2" />
+      <path
+        d="M148 135 C 205 135, 200 220, 268 220"
+        [attr.stroke]="auth.role() === 'admin' ? 'var(--success)' : 'var(--warning)'"
+        stroke-width="2.2"
+      />
+
+      <!-- Animated signal pulses -->
+      <path class="route-pulse" d="M148 135 C 205 135, 200 50, 268 50" stroke="var(--brand-bright)" stroke-width="2.4" stroke-linecap="round" />
+      <path class="route-pulse route-pulse--delay1" d="M148 135 C 205 135, 200 135, 268 135" stroke="var(--brand-bright)" stroke-width="2.4" stroke-linecap="round" />
+      <path
+        class="route-pulse route-pulse--delay2"
+        d="M148 135 C 205 135, 200 220, 268 220"
+        [attr.stroke]="auth.role() === 'admin' ? 'var(--success)' : 'var(--warning)'"
+        stroke-width="2.4"
+        stroke-linecap="round"
+      />
+
+      <!-- :id sub-branch -->
+      <path d="M404 50 H 424 Q 432 50 432 58 V 74" stroke="var(--border-strong)" stroke-width="1.6" stroke-dasharray="3 3" />
+      <circle cx="432" cy="80" r="6" fill="var(--brand-tint)" stroke="var(--brand-bright)" stroke-width="1.8" />
+      <text x="432" y="100" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="ui-monospace, monospace">:id</text>
+
+      <!-- Child sub-nodes off /settings -->
+      <path d="M404 135 H 424 Q 432 135 432 127 V 121" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="3 3" />
+      <circle cx="432" cy="117" r="4" fill="var(--brand-bright)" opacity="0.8" />
+      <path d="M404 135 H 424 Q 432 135 432 143 V 149" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="3 3" />
+      <circle cx="432" cy="153" r="4" fill="var(--brand-bright)" opacity="0.5" />
+
+      <!-- Central Router Hexagon -->
+      <g class="hub-group">
+        <polygon
+          points="106,88 147,111.5 147,158.5 106,182 65,158.5 65,111.5"
+          fill="var(--brand-tint)"
+          stroke="var(--brand-bright)"
+          stroke-width="2.4"
+        />
+        <polygon
+          points="106,102 135,118.5 135,151.5 106,168 77,151.5 77,118.5"
+          fill="var(--bg-recessed)"
+          stroke="var(--brand-primary)"
+          stroke-width="1.4"
+        />
+        <circle cx="96" cy="127" r="4.5" fill="var(--brand-bright)" />
+        <circle cx="116" cy="143" r="4.5" fill="var(--brand-bright)" />
+        <path d="M100.5 127 H 109 Q 116 127 116 134 V 138.5" stroke="var(--brand-bright)" stroke-width="2" stroke-linecap="round" />
+        <text x="106" y="202" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="700" font-family="ui-monospace, monospace">Router</text>
+        <text x="106" y="218" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="ui-monospace, monospace">role: {{ auth.role() }}</text>
+      </g>
+
+      <!-- Node 1: /docs with doc icon -->
+      <g>
+        <rect x="268" y="26" width="136" height="48" rx="11" fill="var(--bg-recessed)" stroke="var(--brand-primary)" stroke-width="1.8" />
+        <rect x="280" y="37" width="26" height="26" rx="7" fill="var(--brand-tint)" stroke="var(--brand-primary)" stroke-width="1.2" />
+        <path d="M289 44 H 297 M289 49 H 297 M289 54 H 294" stroke="var(--brand-bright)" stroke-width="1.6" stroke-linecap="round" />
+        <text x="315" y="47" fill="var(--text-primary)" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">/docs</text>
+        <text x="315" y="62" fill="var(--text-muted)" font-size="9.5" font-family="ui-monospace, monospace">lazy · ?q=</text>
+      </g>
+
+      <!-- Node 2: /settings with gear/sliders icon -->
+      <g>
+        <rect x="268" y="111" width="136" height="48" rx="11" fill="var(--bg-recessed)" stroke="var(--border-strong)" stroke-width="1.8" />
+        <rect x="280" y="122" width="26" height="26" rx="7" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1.2" />
+        <line x1="287" y1="131" x2="299" y2="131" stroke="var(--brand-bright)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="291" cy="131" r="2" fill="var(--brand-bright)" />
+        <line x1="287" y1="139" x2="299" y2="139" stroke="var(--brand-bright)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="295" cy="139" r="2" fill="var(--brand-bright)" />
+        <text x="315" y="132" fill="var(--text-primary)" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">/settings</text>
+        <text x="315" y="147" fill="var(--text-muted)" font-size="9.5" font-family="ui-monospace, monospace">child outlet</text>
+      </g>
+
+      <!-- Node 3: /admin with shield/lock icon -->
+      <g>
+        <rect
+          x="268"
+          y="196"
+          width="136"
+          height="48"
+          rx="11"
+          [attr.fill]="auth.role() === 'admin' ? 'var(--success-bg)' : 'var(--warning-bg)'"
+          [attr.stroke]="auth.role() === 'admin' ? 'var(--success)' : 'var(--warning)'"
+          stroke-width="1.8"
+        />
+        <rect
+          x="280"
+          y="207"
+          width="26"
+          height="26"
+          rx="7"
+          fill="var(--bg-recessed)"
+          [attr.stroke]="auth.role() === 'admin' ? 'var(--success)' : 'var(--warning)'"
+          stroke-width="1.2"
+        />
+        <path
+          d="M293 213 L299 216 V220.5 C299 224 296.4 226.5 293 227.5 C289.6 226.5 287 224 287 220.5 V216 Z"
+          [attr.stroke]="auth.role() === 'admin' ? 'var(--success)' : 'var(--warning)'"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+        @if (auth.role() === 'admin') {
+        <path d="M290.2 220.2 L292.2 222.2 L296 218.2" stroke="var(--success)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        } @else {
+        <circle cx="293" cy="220.5" r="1.4" fill="var(--warning)" />
+        }
+        <text x="315" y="217" fill="var(--text-primary)" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">/admin</text>
+        <text
+          x="315"
+          y="232"
+          font-size="9.5"
+          font-weight="700"
+          font-family="ui-monospace, monospace"
+          [attr.fill]="auth.role() === 'admin' ? 'var(--success)' : 'var(--warning)'"
+        >
+          {{ auth.role() === 'admin' ? 'unlocked' : 'guarded' }}
+        </text>
+      </g>
+
+      <!-- Decorative subtle floating accents -->
+      <circle class="float-dot" cx="44" cy="68" r="3.5" fill="var(--brand-bright)" opacity="0.5" />
+      <circle class="float-dot float-dot--slow" cx="176" cy="40" r="2.5" fill="var(--brand-bright)" opacity="0.4" />
+      <circle class="float-dot" cx="182" cy="232" r="3" fill="var(--success)" opacity="0.4" />
+      <path d="M40 218 l4 -4 l4 4 l-4 4 z" fill="var(--brand-primary)" opacity="0.55" />
+      <path d="M214 82 l3 -3 l3 3 l-3 3 z" fill="var(--brand-bright)" opacity="0.45" />
+      <circle cx="432" cy="220" r="3" fill="var(--border-strong)" />
+    </svg>
+  </div>
+</section>
+
+<section class="svg-strip" aria-hidden="true">
+  <div class="svg-tile">
+    <svg viewBox="0 0 180 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="13" width="44" height="36" rx="8" fill="var(--bg-recessed)" stroke="var(--brand-primary)" stroke-width="1.5" />
+      <rect x="16" y="22" width="20" height="4" rx="2" fill="var(--brand-bright)" />
+      <rect x="16" y="30" width="28" height="3" rx="1.5" fill="var(--border-strong)" />
+      <rect x="16" y="37" width="16" height="3" rx="1.5" fill="var(--border-strong)" />
+
+      <path class="mini-dash" d="M56 31 H 122" stroke="var(--brand-bright)" stroke-width="1.8" stroke-dasharray="5 4" />
+      <circle cx="90" cy="31" r="4" fill="var(--brand-tint)" stroke="var(--brand-bright)" stroke-width="1.4" />
+
+      <rect x="128" y="13" width="44" height="36" rx="8" fill="var(--brand-tint)" stroke="var(--brand-bright)" stroke-width="1.5" stroke-dasharray="4 3" />
+      <path d="M150 23 V 39 M142 31 H 158" stroke="var(--brand-bright)" stroke-width="1.8" stroke-linecap="round" />
+    </svg>
+    <span class="svg-tile-label">Lazy Chunks</span>
+  </div>
+
+  <div class="svg-tile">
+    <svg viewBox="0 0 180 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="16" width="160" height="30" rx="8" fill="var(--bg-recessed)" stroke="var(--border-strong)" stroke-width="1.5" />
+      <circle cx="28" cy="31" r="5" stroke="var(--brand-bright)" stroke-width="1.6" />
+      <line x1="31.8" y1="34.8" x2="35" y2="38" stroke="var(--brand-bright)" stroke-width="1.6" stroke-linecap="round" />
+      <text x="44" y="35" fill="var(--text-muted)" font-size="11" font-family="ui-monospace, monospace">/docs</text>
+      <rect x="86" y="22" width="74" height="18" rx="6" fill="var(--brand-tint)" stroke="var(--brand-primary)" stroke-width="1.2" />
+      <text x="123" y="34" text-anchor="middle" fill="var(--brand-bright)" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">?q=api</text>
+    </svg>
+    <span class="svg-tile-label">Query Params</span>
+  </div>
+
+  <div class="svg-tile">
+    <svg viewBox="0 0 180 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="16" width="46" height="30" rx="8" fill="var(--bg-recessed)" stroke="var(--border-strong)" stroke-width="1.5" />
+      <text x="35" y="35" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="ui-monospace, monospace">user</text>
+
+      <path
+        d="M62 31 H 116"
+        [attr.stroke]="auth.role() === 'admin' ? 'var(--success)' : 'var(--warning)'"
+        stroke-width="1.8"
+      />
+      <path
+        d="M90 19 L101 23.5 V 30.5 C101 36.5 96.2 41 90 43 C83.8 41 79 36.5 79 30.5 V 23.5 Z"
+        [attr.fill]="auth.role() === 'admin' ? 'var(--success-bg)' : 'var(--warning-bg)'"
+        [attr.stroke]="auth.role() === 'admin' ? 'var(--success)' : 'var(--warning)'"
+        stroke-width="1.6"
+        stroke-linejoin="round"
+      />
+      @if (auth.role() === 'admin') {
+      <path d="M85.5 31 L88.7 34.2 L95 27.8" stroke="var(--success)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      } @else {
+      <path d="M87 28 L93 34 M93 28 L87 34" stroke="var(--warning)" stroke-width="1.8" stroke-linecap="round" />
+      }
+
+      <rect
+        x="122"
+        y="16"
+        width="46"
+        height="30"
+        rx="8"
+        [attr.fill]="auth.role() === 'admin' ? 'var(--success-bg)' : 'var(--bg-recessed)'"
+        [attr.stroke]="auth.role() === 'admin' ? 'var(--success)' : 'var(--border-strong)'"
+        stroke-width="1.5"
+      />
+      <text
+        x="145"
+        y="35"
+        text-anchor="middle"
+        font-size="10"
+        font-weight="700"
+        font-family="ui-monospace, monospace"
+        [attr.fill]="auth.role() === 'admin' ? 'var(--success)' : 'var(--text-muted)'"
+      >
+        admin
+      </text>
+    </svg>
+    <span class="svg-tile-label">Route Guard</span>
+  </div>
+</section>
