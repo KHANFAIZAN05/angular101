@@ -1,32 +1,34 @@
-# LearnAngular101 — Task Workspace
+# RouteLab — Angular Routing Playground
 
-[![Deploy to GitHub Pages](https://github.com/KHANFAIZAN05/angular101/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/KHANFAIZAN05/angular101/actions/workflows/deploy.yml)
+[![CI Angular Routing](https://github.com/KHANFAIZAN05/angular101/actions/workflows/angular-routing-ci-cd.yml/badge.svg?branch=angular-routing)](https://github.com/KHANFAIZAN05/angular101/actions/workflows/angular-routing-ci-cd.yml)
 
-**Live Demo (Tasks App):** [https://khanfaizan05.github.io/angular101/](https://khanfaizan05.github.io/angular101/)  
-**RouteLab (`angular-routing` branch):** [https://khanfaizan05.github.io/angular101/routing/](https://khanfaizan05.github.io/angular101/routing/)
+**Live Demo (RouteLab):** [https://khanfaizan05.github.io/angular101/routing/](https://khanfaizan05.github.io/angular101/routing/)  
+**Tasks App (`main` branch):** [https://khanfaizan05.github.io/angular101/](https://khanfaizan05.github.io/angular101/)
 
-Both apps are deployed **side by side** on GitHub Pages from the same repository without overwriting each other.
+Both apps are deployed **side by side** on GitHub Pages without overwriting each other.
 
-A focused Angular 22 application on the `main` branch covering core Angular fundamentals — standalone components, signals, services & DI, custom pipes, attribute & structural directives, event/property bindings, control flow, and a matte dark/light UI theme.
+A focused Angular 22 application on the orphan `angular-routing` branch exploring modern **Angular Router** patterns inside a clean matte dark/light workspace.
 
 ---
 
-## Component & Data Flow Architecture
+## Route Architecture
 
 ```mermaid
 flowchart LR
-  app["App (Topbar + Theme)"] --> taskCard["TaskCard (tasks.ts)"]
-  taskCard -->|"userRole signal"| roleMenu["Role Dropdown (viewer / editor / admin)"]
-  taskCard --> addTask["AddTask (appAutoFocus)"]
-  taskCard -->|"[userRole]"| listTasks["ListTasks (appHighlight)"]
+  root["/"] -->|"redirectTo (full)"| home["/home"]
+  home --> docs["/docs (lazy)"]
+  home --> settings["/settings (loadChildren)"]
+  home --> admin["/admin (canMatch + lazy)"]
+  home --> login["/login (lazy)"]
 
-  addTask -->|"(taskAdded)"| taskCard
-  taskCard -->|"inject()"| taskSvc["TaskService (signals)"]
-  listTasks -->|"inject()"| taskSvc
+  docs -->|"queryParams: ?q="| docs
+  docs --> docDetail["/docs/:id (lazy)"]
 
-  listTasks --> pipes["TitleCase · Date · TaskStatus | uppercase"]
-  taskCard --> hasRoleAdmin["*appHasRole='admin' (Clear Tasks)"]
-  listTasks --> hasRoleRemove["*appHasRole=['editor','admin'] (Remove)"]
+  settings -->|"redirectTo"| profile["/settings/profile"]
+  settings --> security["/settings/security"]
+
+  admin -->|"not admin"| login
+  wild["**"] --> notFound["NotFound (404)"]
 ```
 
 ---
@@ -35,29 +37,28 @@ flowchart LR
 
 | Concept | Where It Lives | How It Works |
 | :--- | :--- | :--- |
-| **Standalone Components** | [`app.ts`](src/app/app.ts), [`tasks.ts`](src/app/tasks/tasks.ts), [`add-task.ts`](src/app/tasks/AddTask/add-task.ts), [`list-tasks.ts`](src/app/tasks/ListTasks/list-tasks.ts) | Every component declares its own `imports` array directly (no `NgModule` boilerplate). |
-| **Signals & Computed State** | [`task.service.ts`](src/app/tasks/task.service.ts), [`tasks.ts`](src/app/tasks/tasks.ts) | Reactive state using `signal()`, `asReadonly()`, `computed()`, and immutable `.update()` operations. |
-| **Dependency Injection (`inject()`)** | [`tasks.ts`](src/app/tasks/tasks.ts), [`list-tasks.ts`](src/app/tasks/ListTasks/list-tasks.ts) | Shares the root `TaskService` instance cleanly across parent and child components via `inject()`. |
-| **Component Inputs & Outputs** | [`add-task.ts`](src/app/tasks/AddTask/add-task.ts), [`list-tasks.ts`](src/app/tasks/ListTasks/list-tasks.ts) | Uses modern signal APIs: `output<string>()` (`taskAdded`) and `input<string>('viewer')` (`userRole`). |
-| **Built-in Control Flow** | [`tasks.html`](src/app/tasks/tasks.html), [`list-tasks.html`](src/app/tasks/ListTasks/list-tasks.html) | Uses `@if`, `@else`, and `@for (...; track item.id)` for efficient keyed DOM updates. |
-| **Custom Pipe & Pipe Chaining** | [`task-status.pipe.ts`](src/app/tasks/task-status.pipe.ts), [`list-tasks.html`](src/app/tasks/ListTasks/list-tasks.html) | Pure pipe mapping `completed: boolean` $\rightarrow$ `'Done'`/`'Open'`, chained with `UpperCasePipe` (`item.completed \| taskStatus \| uppercase`) alongside `TitleCasePipe` and `DatePipe`. |
-| **Attribute Directive (`host` metadata)** | [`highlight.directive.ts`](src/app/shared/highlight.directive.ts) | Uses `host` listeners (`mouseenter`/`mouseleave`), `input()`, and `signal()` to dynamically highlight row borders by task status. |
-| **Render Lifecycle Hook** | [`appAutoFocus.ts`](src/app/shared/appAutoFocus.ts) | Demonstrates `ElementRef` injection and Angular render hooks to focus the task input. |
-| **Structural Directive (`*appHasRole`)** | [`has-role.directive.ts`](src/app/shared/has-role.directive.ts) | Uses `TemplateRef`, `ViewContainerRef`, `effect()`, and `untracked()` to conditionally render controls for either a single role or a role list. |
-| **Class Binding & Accessibility** | [`list-tasks.html`](src/app/tasks/ListTasks/list-tasks.html), [`tasks.html`](src/app/tasks/tasks.html) | Uses `[class.foo]="expr"`, semantic `<time>`, `aria-pressed`, `aria-expanded`, `role="listbox"` / `role="option"`, and keyboard `Escape` handling. |
-| **Matte Dark/Light Theme** | [`styles.css`](src/styles.css), [`index.html`](src/index.html) | CSS custom-property theme tokens with a pre-paint `localStorage` script and instant toggle button (Nunito + Varela Round fonts). |
+| **Route Configuration & Redirects** | [`app.routes.ts`](learn-angular-routing/src/app/app.routes.ts) | Uses `pathMatch: 'full'` to redirect `/` $\rightarrow$ `/home`, sets per-route page `title`, and handles unknown URLs with `**`. |
+| **Lazy Loading (`loadComponent`)** | [`app.routes.ts`](learn-angular-routing/src/app/app.routes.ts) | Splits `Docs`, `DocDetail`, `Admin`, and `Login` into separate JS chunks downloaded only when navigated to. |
+| **Lazy Child Routes (`loadChildren`)** | [`settings.routes.ts`](learn-angular-routing/src/app/settings/settings.routes.ts) | Loads the `Settings` route tree lazily with nested `profile` and `security` routes rendered inside a child `<router-outlet>`. |
+| **Component Input Binding** | [`app.config.ts`](learn-angular-routing/src/app/app.config.ts), [`doc-detail.ts`](learn-angular-routing/src/app/docs/doc-detail/doc-detail.ts), [`docs.ts`](learn-angular-routing/src/app/docs/docs.ts), [`login.ts`](learn-angular-routing/src/app/auth/login/login.ts) | `withComponentInputBinding()` automatically maps route params (`:id`) and query params (`?q=`, `?returnUrl=`) directly into signal `input()` properties. |
+| **URL-Synced Query Params** | [`docs.ts`](learn-angular-routing/src/app/docs/docs.ts) | Typing in the search input calls `router.navigate(..., { queryParams: { q: value || null }, queryParamsHandling: 'merge', replaceUrl: true })` so filters are shareable without polluting browser history. |
+| **Functional Route Guard (`CanMatchFn`)** | [`admin.guard.ts`](learn-angular-routing/src/app/auth/admin.guard.ts) | Checks `authService.role() === 'admin'`. Non-admins are redirected via `router.createUrlTree(['/login'], { queryParams: { returnUrl } })` **before** the lazy admin bundle is even fetched. |
+| **Open-Redirect Protection** | [`login.ts`](learn-angular-routing/src/app/auth/login/login.ts) | `safeReturnUrl()` validates `returnUrl` starts with `/` and not `//` before navigating back after sign-in. |
+| **Active Links & Accessibility** | [`app.html`](learn-angular-routing/src/app/app.html), [`settings.html`](learn-angular-routing/src/app/settings/settings.html) | Uses `routerLink`, `routerLinkActive="active"`, and `ariaCurrentWhenActive="page"` for styling and screen-reader state. |
+| **Shared Root Services + Signals** | [`auth.service.ts`](learn-angular-routing/src/app/auth/auth.service.ts), [`docs.service.ts`](learn-angular-routing/src/app/docs/docs.service.ts) | `@Injectable({ providedIn: 'root' })` singletons expose read-only signals (`role`, `docs`) consumed reactively across eager and lazy routes. |
+| **Reactive Inline SVGs & Theme** | [`home.html`](learn-angular-routing/src/app/home/home.html), [`styles.css`](learn-angular-routing/src/styles.css) | Animated Router SVG hero and mini concept tiles react live to both dark/light theme (`localStorage`) and `auth.role()` (guard locked/unlocked state). |
 
 ---
 
-## Role Permissions
+## Pages
 
-| Role | View & Add Tasks | Toggle Status | Remove Task | Clear All Tasks |
-| :--- | :---: | :---: | :---: | :---: |
-| **Viewer** | Yes | Yes | Hidden | Hidden |
-| **Editor** | Yes | Yes | Visible | Hidden |
-| **Admin** | Yes | Yes | Visible | Visible |
-
-> **Note:** Structural directives control UI visibility only — in production apps, always enforce authorization on the backend API.
+- **Home (`/home`)** — Interactive animated Router SVG hero + mini SVG cards for Lazy Chunks, Query Params, and Route Guard (live role state).
+- **Docs (`/docs`)** — Filterable list synced with `?q=` and result counter.
+- **Document Detail (`/docs/:id`)** — Route-param-bound detail view with Previous / Next navigation and missing-ID fallback.
+- **Settings (`/settings/profile`, `/settings/security`)** — Nested child route layout with tab navigation.
+- **Admin (`/admin`)** — Guarded console unlocked only when role is `admin`, with status rows and Sign out.
+- **Login (`/login`)** — Mock role switcher (`guest`, `user`, `admin`) with `returnUrl` redirect banner.
+- **404 (`**`)** — Clean wildcard fallback page.
 
 ---
 
@@ -66,30 +67,24 @@ flowchart LR
 ```text
 .
 ├── .github/workflows/
-│   └── deploy.yml                    # Combined build & GitHub Pages deploy (/ and /routing/)
+│   └── angular-routing-ci-cd.yml   # CI test, build & GitHub Pages deploy
 ├── README.md
-├── angular.json
-├── package.json
-└── src/
-    ├── index.html                    # Pre-paint theme script & Nunito / Varela Round fonts
-    ├── main.ts                       # Application bootstrap
-    ├── styles.css                    # Shared matte dark/light theme tokens & components
-    └── app/
-        ├── app.config.ts             # Application providers
-        ├── app.routes.ts             # Root route configuration
-        ├── app.spec.ts               # Unit tests (Vitest)
-        ├── app.ts / .html / .css     # Sticky topbar shell & theme toggle
-        ├── shared/
-        │   ├── appAutoFocus.ts       # Auto-focus attribute directive
-        │   ├── has-role.directive.ts # Structural RBAC directive (*appHasRole)
-        │   └── highlight.directive.ts# Hover border highlight directive ([appHighlight])
-        └── tasks/
-            ├── TaskModel.ts          # Task interface (id, title, completed, createdAt)
-            ├── task.service.ts       # Signal-based task store (add, toggle, remove, clear)
-            ├── task-status.pipe.ts   # Custom pure pipe (taskStatus)
-            ├── tasks.ts / .html /.css# TaskCard container & custom role dropdown
-            ├── AddTask/              # Task input & emit button
-            └── ListTasks/            # Task rows, status toggle pill, date subtitle & pipes
+└── learn-angular-routing/
+    ├── angular.json
+    ├── package.json
+    └── src/
+        ├── index.html              # Theme pre-paint script & Nunito / Varela Round fonts
+        ├── styles.css              # Shared dark/light matte theme
+        └── app/
+            ├── app.config.ts       # provideRouter + withComponentInputBinding()
+            ├── app.routes.ts       # Top-level routes, lazy loading, canMatch, wildcard
+            ├── app.spec.ts         # Vitest unit tests
+            ├── auth/               # AuthService, adminOnlyMatch guard, Login page
+            ├── docs/               # DocsService, DocItem model, Docs & DocDetail pages
+            ├── settings/           # SETTINGS_ROUTES, Settings layout, Profile & Security
+            ├── admin/              # Guarded Admin console
+            ├── home/               # Animated SVG Router hero
+            └── not-found/          # 404 wildcard page
 ```
 
 ---
@@ -97,6 +92,7 @@ flowchart LR
 ## Local Development
 
 ```bash
+cd learn-angular-routing
 npm install
 npm start
 ```
@@ -106,25 +102,26 @@ Open `http://localhost:4200/` (reloads automatically on save).
 ## Testing & Building
 
 ```bash
+cd learn-angular-routing
+
 # Run unit tests (Vitest)
 npx ng test --watch=false
 
 # Production build
 npx ng build --configuration production
 
-# Production build for GitHub Pages base path
-npx ng build --configuration production --base-href /angular101/
+# Production build for GitHub Pages subpath
+npx ng build --configuration production --base-href /angular101/routing/
 ```
 
 ---
 
 ## CI/CD Pipeline
 
-The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs on every push to `main` (and when dispatched by `angular-routing`'s CI workflow or manually via `workflow_dispatch`):
+The workflow in [`.github/workflows/angular-routing-ci-cd.yml`](.github/workflows/angular-routing-ci-cd.yml) runs on every push or pull request to `angular-routing` (and manual `workflow_dispatch`):
 
-1. **Checkout** both `main` (Tasks app) and `angular-routing` (RouteLab app).
-2. **Setup Node 24** (`actions/setup-node@v7`) with npm caching.
-3. **Install & Build Tasks App** at root (`--base-href /angular101/`).
-4. **Install, Test & Build RouteLab** inside `_angular-routing/learn-angular-routing` (`--base-href /angular101/routing/`).
-5. **Combine & SPA Fallback** copies Tasks to `_site/`, RouteLab to `_site/routing/`, and builds a smart root `404.html` that routes `/angular101/routing/*` deep links into RouteLab while keeping Tasks fallbacks intact.
-6. **Deploy** the single combined artifact to GitHub Pages (`actions/deploy-pages@v5`).
+1. **Checkout** repository (`actions/checkout@v7`) and setup **Node 24** with npm cache (`actions/setup-node@v7`).
+2. **Install** locked dependencies with `npm ci` inside `learn-angular-routing/`.
+3. **Test** with `npx ng test --watch=false`.
+4. **Build** production bundle with `--base-href /angular101/routing/`.
+5. **Trigger Deploy** dispatches `main`'s combined `deploy.yml` workflow so both the **Tasks app (`/`)** and **RouteLab (`/routing/`)** are published together to GitHub Pages (with SPA deep-link fallback handled for both).
