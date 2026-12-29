@@ -26,7 +26,12 @@
           <span class="di-status-dot" aria-hidden="true"></span>
           {{ item.completed | taskStatus | uppercase }}
         </button>
-        <button type="button" class="di-btn di-btn-danger" (click)="taskService.removeTask(item.id)">
+        <button
+          *appHasRole="['editor', 'admin']; current: userRole()"
+          type="button"
+          class="di-btn di-btn-danger"
+          (click)="taskService.removeTask(item.id)"
+        >
           Remove
         </button>
       </div>

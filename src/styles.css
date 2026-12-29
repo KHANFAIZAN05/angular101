@@ -256,7 +256,6 @@ app-root {
   background-color: var(--bg-card);
   border: 1.6px solid var(--border-color);
   border-radius: 18px;
-  overflow: hidden;
   box-shadow: var(--shadow-window);
   margin-bottom: 1.25rem;
 }
@@ -269,6 +268,7 @@ app-root {
   padding: 0.8rem 1.25rem;
   background-color: var(--bg-card);
   border-bottom: 1.6px solid var(--border-color);
+  border-radius: 16.4px 16.4px 0 0;
   flex-wrap: wrap;
 }
 
@@ -305,6 +305,7 @@ app-root {
 .di-window-body {
   background-color: var(--bg-recessed);
   padding: 1.35rem 1.5rem;
+  border-radius: 0 0 16.4px 16.4px;
 }
 
 /* ---------- Buttons (Coddy tactile depth) ---------- */

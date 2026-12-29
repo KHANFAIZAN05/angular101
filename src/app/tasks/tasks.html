@@ -35,12 +35,58 @@
         <span>{{ taskService.getTaskList().length }} {{ taskService.getTaskList().length === 1 ? 'task' : 'tasks'
           }}</span>
       </span>
-      <button type="button" class="di-btn di-btn-secondary" (click)="clearTasks()">Clear Tasks</button>
+
+      <div class="role-dropdown">
+        <button type="button" class="di-btn di-btn-secondary role-trigger"
+          [class.role-trigger--admin]="userRole() === 'admin'" [class.role-trigger--open]="isRoleMenuOpen()"
+          [attr.aria-expanded]="isRoleMenuOpen()" aria-haspopup="listbox" aria-label="Active role"
+          (click)="toggleRoleMenu()">
+          <svg class="role-trigger-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          <span class="role-trigger-label">Role:</span>
+          <span class="role-trigger-value">{{ userRole() }}</span>
+          <svg class="role-trigger-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+
+        @if (isRoleMenuOpen()) {
+        <div class="role-menu" role="listbox" aria-label="Select active role">
+          <div class="role-menu-header">Switch role</div>
+          @for (option of roleOptions; track option.value) {
+          <button type="button" role="option" class="role-option"
+            [class.role-option--active]="userRole() === option.value" [attr.aria-selected]="userRole() === option.value"
+            (click)="selectRole(option.value)">
+            <span class="role-option-dot" [class.role-option-dot--admin]="option.value === 'admin'"
+              aria-hidden="true"></span>
+            <span class="role-option-text">
+              <span class="role-option-label">{{ option.label }}</span>
+              <span class="role-option-hint">{{ option.hint }}</span>
+            </span>
+            @if (userRole() === option.value) {
+            <svg class="role-option-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            }
+          </button>
+          }
+        </div>
+        }
+      </div>
+
+      <button *appHasRole="'admin'; current: userRole()" type="button" class="di-btn di-btn-secondary"
+        (click)="clearTasks()">
+        Clear Tasks
+      </button>
     </div>
   </div>
 
   <div class="di-window-body">
-    <app-list-tasks />
+    <app-list-tasks [userRole]="userRole()" />
   </div>
 </section>
 } @else {
