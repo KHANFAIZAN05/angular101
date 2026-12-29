@@ -2,13 +2,14 @@
   @if (taskService.getTaskList().length > 0) {
   <div class="task-items">
     @for (item of taskService.getTaskList(); track item.id) {
-    <div class="task-item" [class.is-completed]="item.completed">
+    <div class="task-item" [appHighlight]="item.completed ? '#22c55e' : '#38bdf8'">
       <div class="task-item-content">
         <span class="task-item-dot" aria-hidden="true"></span>
         <div class="task-item-text">
           <strong class="task-item-title">{{ item.title | titlecase }}</strong>
           <time class="task-item-date" [attr.datetime]="item.createdAt | date:'yyyy-MM-dd'">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
               <line x1="16" y1="2" x2="16" y2="6" />
               <line x1="8" y1="2" x2="8" y2="6" />
@@ -19,15 +20,9 @@
         </div>
       </div>
       <div class="task-item-actions">
-        <button
-          type="button"
-          class="di-status task-item-status"
-          [class.di-status--completed]="item.completed"
-          [class.di-status--pending]="!item.completed"
-          [attr.aria-pressed]="item.completed"
-          title="Toggle task status"
-          (click)="taskService.toggleTask(item.id)"
-        >
+        <button type="button" class="di-status task-item-status" [class.di-status--completed]="item.completed"
+          [class.di-status--pending]="!item.completed" [attr.aria-pressed]="item.completed" title="Toggle task status"
+          (click)="taskService.toggleTask(item.id)">
           <span class="di-status-dot" aria-hidden="true"></span>
           {{ item.completed | taskStatus | uppercase }}
         </button>

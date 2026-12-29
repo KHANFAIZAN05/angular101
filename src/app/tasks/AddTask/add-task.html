@@ -1,16 +1,8 @@
 <div class="add-task-row">
-  <input
-    #newTask
-    type="text"
-    class="di-input add-task-input"
-    placeholder="Enter new task..."
-    (keyup.enter)="taskAdded.emit(newTask.value); newTask.value=''; newTask.focus()"
-  />
-  <button
-    type="button"
-    class="di-btn di-btn-primary add-task-btn"
-    (click)="taskAdded.emit(newTask.value); newTask.value=''; newTask.focus()"
-  >
+  <input #newTask type="text" class="di-input add-task-input" placeholder="Enter new task..."
+    (keyup.enter)="taskAdded.emit(newTask.value); newTask.value='';" appAutoFocus />
+  <button type="button" class="di-btn di-btn-primary add-task-btn"
+    (click)="taskAdded.emit(newTask.value); newTask.value='';">
     <span>Add Task</span>
   </button>
-</div>
+</div>
