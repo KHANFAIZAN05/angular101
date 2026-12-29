@@ -1,4 +1,4 @@
-name: CI & Deploy Angular Routing
+name: CI Angular Routing
 
 on:
   push:
@@ -11,12 +11,7 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
+  actions: write
 
 jobs:
   build-and-test:
@@ -43,30 +38,16 @@ jobs:
       - name: Run unit tests
         run: npx ng test --watch=false
 
-      - name: Build for GitHub Pages
-        run: npx ng build --configuration production --base-href /angular101/
+      - name: Build for GitHub Pages (/routing/)
+        run: npx ng build --configuration production --base-href /angular101/routing/
 
-      - name: Add SPA fallback (404.html)
-        run: cp dist/learn-angular-routing/browser/index.html dist/learn-angular-routing/browser/404.html
-
-      - name: Setup Pages
-        if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v6
-
-      - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: learn-angular-routing/dist/learn-angular-routing/browser
-
-  deploy:
-    if: github.event_name != 'pull_request'
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+  trigger-deploy:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     needs: build-and-test
+    runs-on: ubuntu-latest
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+      - name: Trigger combined Pages deploy on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run deploy.yml --ref main

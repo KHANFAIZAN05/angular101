@@ -1,10 +1,11 @@
 # RouteLab — Angular Routing Playground
 
-[![CI & Deploy Angular Routing](https://github.com/KHANFAIZAN05/angular101/actions/workflows/angular-routing-ci-cd.yml/badge.svg?branch=angular-routing)](https://github.com/KHANFAIZAN05/angular101/actions/workflows/angular-routing-ci-cd.yml)
+[![CI Angular Routing](https://github.com/KHANFAIZAN05/angular101/actions/workflows/angular-routing-ci-cd.yml/badge.svg?branch=angular-routing)](https://github.com/KHANFAIZAN05/angular101/actions/workflows/angular-routing-ci-cd.yml)
 
-**Live Demo:** [https://khanfaizan05.github.io/angular101/](https://khanfaizan05.github.io/angular101/)
+**Live Demo (RouteLab):** [https://khanfaizan05.github.io/angular101/routing/](https://khanfaizan05.github.io/angular101/routing/)  
+**Tasks App (`main` branch):** [https://khanfaizan05.github.io/angular101/](https://khanfaizan05.github.io/angular101/)
 
-> **Note:** GitHub Pages hosts one active deployment per repository. Running the `angular-routing` deploy workflow publishes this branch to the URL above (and running `main`'s workflow restores `main`).
+Both apps are deployed **side by side** on GitHub Pages without overwriting each other.
 
 A focused Angular 22 application on the orphan `angular-routing` branch exploring modern **Angular Router** patterns inside a clean matte dark/light workspace.
 
@@ -109,8 +110,8 @@ npx ng test --watch=false
 # Production build
 npx ng build --configuration production
 
-# Production build for GitHub Pages base path
-npx ng build --configuration production --base-href /angular101/
+# Production build for GitHub Pages subpath
+npx ng build --configuration production --base-href /angular101/routing/
 ```
 
 ---
@@ -122,6 +123,5 @@ The workflow in [`.github/workflows/angular-routing-ci-cd.yml`](.github/workflow
 1. **Checkout** repository (`actions/checkout@v7`) and setup **Node 24** with npm cache (`actions/setup-node@v7`).
 2. **Install** locked dependencies with `npm ci` inside `learn-angular-routing/`.
 3. **Test** with `npx ng test --watch=false`.
-4. **Build** production bundle with `--base-href /angular101/`.
-5. **SPA Fallback** copies `index.html` $\rightarrow$ `404.html` so refreshing nested routes like `/docs/4` or `/settings/security` works on GitHub Pages.
-6. **Deploy** artifact to GitHub Pages (`actions/deploy-pages@v5`) on pushes and manual runs (skipped for PRs).
+4. **Build** production bundle with `--base-href /angular101/routing/`.
+5. **Trigger Deploy** dispatches `main`'s combined `deploy.yml` workflow so both the **Tasks app (`/`)** and **RouteLab (`/routing/`)** are published together to GitHub Pages (with SPA deep-link fallback handled for both).

@@ -8,6 +8,11 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <script>
       (() => {
+        const redirect = sessionStorage.getItem('gh-spa-redirect');
+        if (redirect) {
+          sessionStorage.removeItem('gh-spa-redirect');
+          history.replaceState(null, '', redirect);
+        }
         const saved = localStorage.getItem('lar-theme');
         if (saved === 'light' || saved === 'dark') {
           document.documentElement.setAttribute('data-theme', saved);
