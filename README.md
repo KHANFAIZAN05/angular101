@@ -1,63 +1,130 @@
-# LearnAngular101
+# LearnAngular101 — Task Workspace
 
-**Live Demo:** [https://khanfaizan05.github.io/angular101/](https://khanfaizan05.github.io/angular101/)
+[![Deploy to GitHub Pages](https://github.com/KHANFAIZAN05/angular101/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/KHANFAIZAN05/angular101/actions/workflows/deploy.yml)
 
-[![Deploy to GitHub Pages](https://github.com/KHANFAIZAN05/angular101/actions/workflows/deploy.yml/badge.svg)](https://github.com/KHANFAIZAN05/angular101/actions/workflows/deploy.yml)
+**Live Demo (Tasks App):** [https://khanfaizan05.github.io/angular101/](https://khanfaizan05.github.io/angular101/)  
+**RouteLab (`angular-routing` branch):** [https://khanfaizan05.github.io/angular101/routing/](https://khanfaizan05.github.io/angular101/routing/)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Both apps are deployed **side by side** on GitHub Pages from the same repository without overwriting each other.
 
-## Development server
+A focused Angular 22 application on the `main` branch covering core Angular fundamentals — standalone components, signals, services & DI, custom pipes, attribute & structural directives, event/property bindings, control flow, and a matte dark/light UI theme.
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
+## Component & Data Flow Architecture
+
+```mermaid
+flowchart LR
+  app["App (Topbar + Theme)"] --> taskCard["TaskCard (tasks.ts)"]
+  taskCard -->|"userRole signal"| roleMenu["Role Dropdown (viewer / editor / admin)"]
+  taskCard --> addTask["AddTask (appAutoFocus)"]
+  taskCard -->|"[userRole]"| listTasks["ListTasks (appHighlight)"]
+
+  addTask -->|"(taskAdded)"| taskCard
+  taskCard -->|"inject()"| taskSvc["TaskService (signals)"]
+  listTasks -->|"inject()"| taskSvc
+
+  listTasks --> pipes["TitleCase · Date · TaskStatus | uppercase"]
+  taskCard --> hasRoleAdmin["*appHasRole='admin' (Clear Tasks)"]
+  listTasks --> hasRoleRemove["*appHasRole=['editor','admin'] (Remove)"]
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## Angular Concepts Covered
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Concept | Where It Lives | How It Works |
+| :--- | :--- | :--- |
+| **Standalone Components** | [`app.ts`](src/app/app.ts), [`tasks.ts`](src/app/tasks/tasks.ts), [`add-task.ts`](src/app/tasks/AddTask/add-task.ts), [`list-tasks.ts`](src/app/tasks/ListTasks/list-tasks.ts) | Every component declares its own `imports` array directly (no `NgModule` boilerplate). |
+| **Signals & Computed State** | [`task.service.ts`](src/app/tasks/task.service.ts), [`tasks.ts`](src/app/tasks/tasks.ts) | Reactive state using `signal()`, `asReadonly()`, `computed()`, and immutable `.update()` operations. |
+| **Dependency Injection (`inject()`)** | [`tasks.ts`](src/app/tasks/tasks.ts), [`list-tasks.ts`](src/app/tasks/ListTasks/list-tasks.ts) | Shares the root `TaskService` instance cleanly across parent and child components via `inject()`. |
+| **Component Inputs & Outputs** | [`add-task.ts`](src/app/tasks/AddTask/add-task.ts), [`list-tasks.ts`](src/app/tasks/ListTasks/list-tasks.ts) | Uses modern signal APIs: `output<string>()` (`taskAdded`) and `input<string>('viewer')` (`userRole`). |
+| **Built-in Control Flow** | [`tasks.html`](src/app/tasks/tasks.html), [`list-tasks.html`](src/app/tasks/ListTasks/list-tasks.html) | Uses `@if`, `@else`, and `@for (...; track item.id)` for efficient keyed DOM updates. |
+| **Custom Pipe & Pipe Chaining** | [`task-status.pipe.ts`](src/app/tasks/task-status.pipe.ts), [`list-tasks.html`](src/app/tasks/ListTasks/list-tasks.html) | Pure pipe mapping `completed: boolean` $\rightarrow$ `'Done'`/`'Open'`, chained with `UpperCasePipe` (`item.completed \| taskStatus \| uppercase`) alongside `TitleCasePipe` and `DatePipe`. |
+| **Attribute Directive (`host` metadata)** | [`highlight.directive.ts`](src/app/shared/highlight.directive.ts) | Uses `host` listeners (`mouseenter`/`mouseleave`), `input()`, and `signal()` to dynamically highlight row borders by task status. |
+| **Render Lifecycle Hook** | [`appAutoFocus.ts`](src/app/shared/appAutoFocus.ts) | Demonstrates `ElementRef` injection and Angular render hooks to focus the task input. |
+| **Structural Directive (`*appHasRole`)** | [`has-role.directive.ts`](src/app/shared/has-role.directive.ts) | Uses `TemplateRef`, `ViewContainerRef`, `effect()`, and `untracked()` to conditionally render controls for either a single role or a role list. |
+| **Class Binding & Accessibility** | [`list-tasks.html`](src/app/tasks/ListTasks/list-tasks.html), [`tasks.html`](src/app/tasks/tasks.html) | Uses `[class.foo]="expr"`, semantic `<time>`, `aria-pressed`, `aria-expanded`, `role="listbox"` / `role="option"`, and keyboard `Escape` handling. |
+| **Matte Dark/Light Theme** | [`styles.css`](src/styles.css), [`index.html`](src/index.html) | CSS custom-property theme tokens with a pre-paint `localStorage` script and instant toggle button (Nunito + Varela Round fonts). |
 
-```bash
-ng generate component component-name
+---
+
+## Role Permissions
+
+| Role | View & Add Tasks | Toggle Status | Remove Task | Clear All Tasks |
+| :--- | :---: | :---: | :---: | :---: |
+| **Viewer** | Yes | Yes | Hidden | Hidden |
+| **Editor** | Yes | Yes | Visible | Hidden |
+| **Admin** | Yes | Yes | Visible | Visible |
+
+> **Note:** Structural directives control UI visibility only — in production apps, always enforce authorization on the backend API.
+
+---
+
+## Project Structure
+
+```text
+.
+├── .github/workflows/
+│   └── deploy.yml                    # Combined build & GitHub Pages deploy (/ and /routing/)
+├── README.md
+├── angular.json
+├── package.json
+└── src/
+    ├── index.html                    # Pre-paint theme script & Nunito / Varela Round fonts
+    ├── main.ts                       # Application bootstrap
+    ├── styles.css                    # Shared matte dark/light theme tokens & components
+    └── app/
+        ├── app.config.ts             # Application providers
+        ├── app.routes.ts             # Root route configuration
+        ├── app.spec.ts               # Unit tests (Vitest)
+        ├── app.ts / .html / .css     # Sticky topbar shell & theme toggle
+        ├── shared/
+        │   ├── appAutoFocus.ts       # Auto-focus attribute directive
+        │   ├── has-role.directive.ts # Structural RBAC directive (*appHasRole)
+        │   └── highlight.directive.ts# Hover border highlight directive ([appHighlight])
+        └── tasks/
+            ├── TaskModel.ts          # Task interface (id, title, completed, createdAt)
+            ├── task.service.ts       # Signal-based task store (add, toggle, remove, clear)
+            ├── task-status.pipe.ts   # Custom pure pipe (taskStatus)
+            ├── tasks.ts / .html /.css# TaskCard container & custom role dropdown
+            ├── AddTask/              # Task input & emit button
+            └── ListTasks/            # Task rows, status toggle pill, date subtitle & pipes
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
+
+## Local Development
 
 ```bash
-ng generate --help
+npm install
+npm start
 ```
 
-## Building
+Open `http://localhost:4200/` (reloads automatically on save).
 
-To build the project run:
+## Testing & Building
 
 ```bash
-ng build
+# Run unit tests (Vitest)
+npx ng test --watch=false
+
+# Production build
+npx ng build --configuration production
+
+# Production build for GitHub Pages base path
+npx ng build --configuration production --base-href /angular101/
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## CI/CD Pipeline
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs on every push to `main` (and when dispatched by `angular-routing`'s CI workflow or manually via `workflow_dispatch`):
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. **Checkout** both `main` (Tasks app) and `angular-routing` (RouteLab app).
+2. **Setup Node 24** (`actions/setup-node@v7`) with npm caching.
+3. **Install & Build Tasks App** at root (`--base-href /angular101/`).
+4. **Install, Test & Build RouteLab** inside `_angular-routing/learn-angular-routing` (`--base-href /angular101/routing/`).
+5. **Combine & SPA Fallback** copies Tasks to `_site/`, RouteLab to `_site/routing/`, and builds a smart root `404.html` that routes `/angular101/routing/*` deep links into RouteLab while keeping Tasks fallbacks intact.
+6. **Deploy** the single combined artifact to GitHub Pages (`actions/deploy-pages@v5`).
