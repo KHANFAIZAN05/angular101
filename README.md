@@ -1,8 +1,8 @@
-# LearnAngular101 — Task Workspace
+# TaskLab — Angular Fundamentals Playground
 
 [![Deploy to GitHub Pages](https://github.com/KHANFAIZAN05/angular101/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/KHANFAIZAN05/angular101/actions/workflows/deploy.yml)
 
-**Live Demo (Tasks App):** [https://khanfaizan05.github.io/angular101/](https://khanfaizan05.github.io/angular101/)  
+**Live Demo (TaskLab):** [https://khanfaizan05.github.io/angular101/](https://khanfaizan05.github.io/angular101/)  
 **RouteLab (`angular-routing` branch):** [https://khanfaizan05.github.io/angular101/routing/](https://khanfaizan05.github.io/angular101/routing/)
 
 Both apps are deployed **side by side** on GitHub Pages from the same repository without overwriting each other.
