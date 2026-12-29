@@ -19,10 +19,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout main (Tasks app)
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.ref }}
+          ref: main
+
+      - name: Checkout angular-routing (RouteLab app)
+        uses: actions/checkout@v7
+        with:
+          ref: angular-routing
+          path: _angular-routing
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -30,14 +36,30 @@ jobs:
           node-version: '24'
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install & build Tasks app (/)
+        run: |
+          npm ci
+          npx ng build --configuration production --base-href /angular101/
 
-      - name: Build for GitHub Pages
-        run: npx ng build --configuration production --base-href /angular101/
+      - name: Install & build RouteLab app (/routing/)
+        working-directory: _angular-routing/learn-angular-routing
+        run: |
+          npm ci
+          npx ng test --watch=false
+          npx ng build --configuration production --base-href /angular101/routing/
 
-      - name: Add SPA fallback (404.html)
-        run: cp dist/learn-angular-101/browser/index.html dist/learn-angular-101/browser/404.html
+      - name: Combine both apps into Pages artifact
+        run: |
+          rm -rf _site
+          mkdir -p _site/routing
+          cp -r dist/learn-angular-101/browser/* _site/
+          cp -r _angular-routing/learn-angular-routing/dist/learn-angular-routing/browser/* _site/routing/
+          node <<'EOF'
+          const fs = require('fs');
+          const html = fs.readFileSync('_site/index.html', 'utf8');
+          const snippet = '<script>if(location.pathname.startsWith("/angular101/routing/")){sessionStorage.setItem("gh-spa-redirect",location.pathname+location.search+location.hash);location.replace("/angular101/routing/");}</script>';
+          fs.writeFileSync('_site/404.html', html.replace('<head>', '<head>' + snippet));
+          EOF
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
@@ -45,7 +67,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: dist/learn-angular-101/browser
+          path: _site
 
   deploy:
     environment:
