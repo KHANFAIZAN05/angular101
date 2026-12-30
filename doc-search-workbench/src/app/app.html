@@ -1,0 +1,128 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 3.5-5 5-3" />
+          <circle cx="19.5" cy="10" r="2" fill="currentColor" stroke="none" />
+        </svg>
+      </span>
+      <span>Rxjs<span class="brand-accent">Lab</span></span>
+    </a>
+  </div>
+</header>
+
+<main class="page">
+  <section class="card">
+    <div class="card-head">
+      <h1>Doc Search <span class="brand-accent">Workbench</span></h1>
+
+      <label class="checkbox">
+        <input type="checkbox" [(ngModel)]="simulateError" />
+        <span>Simulate API error</span>
+      </label>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label class="field-label" for="doc-search-input">Search</label>
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            id="doc-search-input"
+            type="search"
+            class="control search-input"
+            placeholder="Title or summary (try 'a', then 'api' or 'jwt')..."
+            aria-label="Search documents"
+            [(ngModel)]="query"
+          />
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="field-label" for="doc-category-select">Category</label>
+        <select
+          id="doc-category-select"
+          class="control"
+          aria-label="Filter by category"
+          [(ngModel)]="category"
+        >
+          <option value="All">All categories</option>
+          <option value="Architecture">Architecture</option>
+          <option value="Security">Security</option>
+          <option value="AI">AI</option>
+          <option value="Backend">Backend</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label class="field-label" for="doc-status-select">Status</label>
+        <select
+          id="doc-status-select"
+          class="control"
+          aria-label="Filter by status"
+          [(ngModel)]="status"
+        >
+          <option value="All">All statuses</option>
+          <option value="Indexed">Indexed</option>
+          <option value="Processing">Processing</option>
+          <option value="Failed">Failed</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head">
+      <h2>Results</h2>
+      @if (searchResource.isLoading()) {
+        <span class="top-badge top-badge--live">
+          <span class="dot" aria-hidden="true"></span>
+          Searching...
+        </span>
+      }
+    </div>
+
+    @if (searchResource.error(); as err) {
+      <p class="error-banner" role="alert">
+        {{ err.message }} — try changing a filter to search again.
+      </p>
+    }
+
+    <ul class="list">
+      @for (doc of searchResource.value(); track doc.id) {
+        <li class="list-item">
+          <div class="item-main">
+            <div class="item-head">
+              <strong class="item-title">{{ doc.title }}</strong>
+              <span class="badge">{{ doc.category }}</span>
+              <span
+                class="status-pill"
+                [class.status-pill--indexed]="doc.status === 'Indexed'"
+                [class.status-pill--processing]="doc.status === 'Processing'"
+                [class.status-pill--failed]="doc.status === 'Failed'"
+              >
+                <span class="dot" aria-hidden="true"></span>
+                {{ doc.status }}
+              </span>
+            </div>
+            <p class="item-summary">{{ doc.summary }}</p>
+          </div>
+
+          <div class="item-meta">
+            <span class="pages-chip">{{ doc.pages }} pp</span>
+          </div>
+        </li>
+      } @empty {
+        <li class="empty">
+          {{ searchResource.isLoading() ? 'Waiting for mock API (900ms)...' : 'No matching documents.' }}
+        </li>
+      }
+    </ul>
+  </section>
+</main>
