@@ -396,14 +396,32 @@ select.control option {
 
 /* ---------- Error Banner ---------- */
 .error-banner {
-  margin: 0 0 1.15rem;
-  padding: 0.85rem 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0.9rem 1.15rem;
   border-radius: 10px;
   background-color: var(--danger-bg);
   border: 1.6px solid var(--danger);
   color: var(--danger);
   font-size: 0.9rem;
   font-weight: 700;
+}
+
+.btn-retry {
+  background-color: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+.btn-retry:hover {
+  filter: brightness(1.08);
+  background-color: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
 }
 
 /* ---------- Lists & Items ---------- */

@@ -89,40 +89,41 @@
     </div>
 
     @if (searchResource.error(); as err) {
-      <p class="error-banner" role="alert">
-        {{ err.message }} — try changing a filter to search again.
-      </p>
-    }
-
-    <ul class="list">
-      @for (doc of searchResource.value(); track doc.id) {
-        <li class="list-item">
-          <div class="item-main">
-            <div class="item-head">
-              <strong class="item-title">{{ doc.title }}</strong>
-              <span class="badge">{{ doc.category }}</span>
-              <span
-                class="status-pill"
-                [class.status-pill--indexed]="doc.status === 'Indexed'"
-                [class.status-pill--processing]="doc.status === 'Processing'"
-                [class.status-pill--failed]="doc.status === 'Failed'"
-              >
-                <span class="dot" aria-hidden="true"></span>
-                {{ doc.status }}
-              </span>
+      <div class="error-banner" role="alert">
+        <span>{{ err.message }} — uncheck "Simulate API error" and retry.</span>
+        <button type="button" class="btn btn-retry" (click)="searchResource.reload()">Retry</button>
+      </div>
+    } @else {
+      <ul class="list">
+        @for (doc of searchResource.value(); track doc.id) {
+          <li class="list-item">
+            <div class="item-main">
+              <div class="item-head">
+                <strong class="item-title">{{ doc.title }}</strong>
+                <span class="badge">{{ doc.category }}</span>
+                <span
+                  class="status-pill"
+                  [class.status-pill--indexed]="doc.status === 'Indexed'"
+                  [class.status-pill--processing]="doc.status === 'Processing'"
+                  [class.status-pill--failed]="doc.status === 'Failed'"
+                >
+                  <span class="dot" aria-hidden="true"></span>
+                  {{ doc.status }}
+                </span>
+              </div>
+              <p class="item-summary">{{ doc.summary }}</p>
             </div>
-            <p class="item-summary">{{ doc.summary }}</p>
-          </div>
 
-          <div class="item-meta">
-            <span class="pages-chip">{{ doc.pages }} pp</span>
-          </div>
-        </li>
-      } @empty {
-        <li class="empty">
-          {{ searchResource.isLoading() ? 'Waiting for mock API (900ms)...' : 'No matching documents.' }}
-        </li>
-      }
-    </ul>
+            <div class="item-meta">
+              <span class="pages-chip">{{ doc.pages }} pp</span>
+            </div>
+          </li>
+        } @empty {
+          <li class="empty">
+            {{ searchResource.isLoading() ? 'Waiting for mock API (900ms)...' : 'No matching documents.' }}
+          </li>
+        }
+      </ul>
+    }
   </section>
 </main>
