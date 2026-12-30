@@ -19,7 +19,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main (Tasks app)
+      - name: Checkout main (TaskLab app)
         uses: actions/checkout@v7
         with:
           ref: main
@@ -30,30 +30,44 @@ jobs:
           ref: angular-routing
           path: _angular-routing
 
+      - name: Checkout angular-rxjs (RxjsLab app)
+        uses: actions/checkout@v7
+        with:
+          ref: angular-rxjs
+          path: _angular-rxjs
+
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
 
-      - name: Install & build Tasks app (/)
+      - name: Install & build TaskLab app (/)
         run: |
           npm ci
           npx ng build --configuration production --base-href /angular101/
 
-      - name: Install & build RouteLab app (/routing/)
+      - name: Install, test & build RouteLab app (/routing/)
         working-directory: _angular-routing/learn-angular-routing
         run: |
           npm ci
           npx ng test --watch=false
           npx ng build --configuration production --base-href /angular101/routing/
 
-      - name: Combine both apps into Pages artifact
+      - name: Install, test & build RxjsLab app (/rxjs/)
+        working-directory: _angular-rxjs/doc-search-workbench
+        run: |
+          npm ci
+          npx ng test --watch=false
+          npx ng build --configuration production --base-href /angular101/rxjs/
+
+      - name: Combine all apps into Pages artifact
         run: |
           rm -rf _site
-          mkdir -p _site/routing
+          mkdir -p _site/routing _site/rxjs
           cp -r dist/learn-angular-101/browser/* _site/
           cp -r _angular-routing/learn-angular-routing/dist/learn-angular-routing/browser/* _site/routing/
+          cp -r _angular-rxjs/doc-search-workbench/dist/doc-search-workbench/browser/* _site/rxjs/
           node <<'EOF'
           const fs = require('fs');
           const html = fs.readFileSync('_site/index.html', 'utf8');

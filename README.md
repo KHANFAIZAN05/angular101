@@ -3,7 +3,8 @@
 [![Deploy to GitHub Pages](https://github.com/KHANFAIZAN05/angular101/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/KHANFAIZAN05/angular101/actions/workflows/deploy.yml)
 
 **Live Demo (TaskLab):** [https://khanfaizan05.github.io/angular101/](https://khanfaizan05.github.io/angular101/)  
-**RouteLab (`angular-routing` branch):** [https://khanfaizan05.github.io/angular101/routing/](https://khanfaizan05.github.io/angular101/routing/)
+**RouteLab (`angular-routing` branch):** [https://khanfaizan05.github.io/angular101/routing/](https://khanfaizan05.github.io/angular101/routing/)  
+**RxjsLab (`angular-rxjs` branch):** [https://khanfaizan05.github.io/angular101/rxjs/](https://khanfaizan05.github.io/angular101/rxjs/)
 
 Both apps are deployed **side by side** on GitHub Pages from the same repository without overwriting each other.
 
@@ -122,9 +123,10 @@ npx ng build --configuration production --base-href /angular101/
 
 The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs on every push to `main` (and when dispatched by `angular-routing`'s CI workflow or manually via `workflow_dispatch`):
 
-1. **Checkout** both `main` (Tasks app) and `angular-routing` (RouteLab app).
+1. **Checkout** `main` (TaskLab), `angular-routing` (RouteLab), and `angular-rxjs` (RxjsLab).
 2. **Setup Node 24** (`actions/setup-node@v7`) with npm caching.
-3. **Install & Build Tasks App** at root (`--base-href /angular101/`).
+3. **Install & Build TaskLab** at root (`--base-href /angular101/`).
 4. **Install, Test & Build RouteLab** inside `_angular-routing/learn-angular-routing` (`--base-href /angular101/routing/`).
-5. **Combine & SPA Fallback** copies Tasks to `_site/`, RouteLab to `_site/routing/`, and builds a smart root `404.html` that routes `/angular101/routing/*` deep links into RouteLab while keeping Tasks fallbacks intact.
-6. **Deploy** the single combined artifact to GitHub Pages (`actions/deploy-pages@v5`).
+5. **Install, Test & Build RxjsLab** inside `_angular-rxjs/doc-search-workbench` (`--base-href /angular101/rxjs/`).
+6. **Combine & SPA Fallback** copies TaskLab to `_site/`, RouteLab to `_site/routing/`, RxjsLab to `_site/rxjs/`, and builds a smart root `404.html` that routes `/angular101/routing/*` deep links into RouteLab while keeping TaskLab fallbacks intact.
+7. **Deploy** the single combined artifact to GitHub Pages (`actions/deploy-pages@v5`).
