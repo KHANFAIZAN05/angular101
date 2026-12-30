@@ -1,0 +1,51 @@
+<section class="card">
+    <h2>1. Template-Driven Form</h2>
+
+    <form #f="ngForm" (ngSubmit)="onSubmit(f)" novalidate>
+        <div class="field">
+            <label for="td-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+            <input id="td-name" name="name" type="text" placeholder="e.g. Faizan Khan" autocomplete="name" required [(ngModel)]="user.name" #nameCtrl="ngModel" />
+            <div class="state-pills">
+                <span class="pill" [class.pill--info]="nameCtrl.touched">Touched: {{ nameCtrl.touched }}</span>
+                <span class="pill" [class.pill--info]="nameCtrl.dirty">Dirty: {{ nameCtrl.dirty }}</span>
+                <span class="pill" [class.pill--ok]="nameCtrl.valid" [class.pill--err]="nameCtrl.touched && nameCtrl.invalid">
+                    {{ nameCtrl.valid ? 'Valid' : 'Invalid' }}
+                </span>
+            </div>
+            @if (nameCtrl.touched && nameCtrl.invalid) {
+            @if (nameCtrl.hasError('required')) {
+            <p class="error">Name is required.</p>
+            }
+            }
+        </div>
+
+        <div class="field">
+            <label for="td-email">Email Address <span class="req" aria-hidden="true">*</span></label>
+            <input id="td-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required email [(ngModel)]="user.email"
+                #emailCtrl="ngModel" />
+            <div class="state-pills">
+                <span class="pill" [class.pill--info]="emailCtrl.touched">Touched: {{ emailCtrl.touched }}</span>
+                <span class="pill" [class.pill--info]="emailCtrl.dirty">Dirty: {{ emailCtrl.dirty }}</span>
+                <span class="pill" [class.pill--ok]="emailCtrl.valid" [class.pill--err]="emailCtrl.touched && emailCtrl.invalid">
+                    {{ emailCtrl.valid ? 'Valid' : 'Invalid' }}
+                </span>
+            </div>
+            @if (emailCtrl.touched && emailCtrl.invalid) {
+            @if (emailCtrl.hasError('required')) {
+            <p class="error">Email is required.</p>
+            }
+            @if (emailCtrl.hasError('email')) {
+            <p class="error">Enter a valid email address.</p>
+            }
+            }
+        </div>
+
+        <button type="submit" class="btn">Submit</button>
+    </form>
+
+    <pre>Live model: name="{{ user.name }}" | email="{{ user.email }}" | form valid: {{ f.valid }}</pre>
+
+    @if (submittedData) {
+    <pre>Submitted: name="{{ submittedData.name }}" | email="{{ submittedData.email }}"</pre>
+    }
+</section>

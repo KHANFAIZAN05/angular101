@@ -1,0 +1,61 @@
+<section class="card">
+      <h2>3. Signal Form</h2>
+
+      <form [formRoot]="userForm">
+        <div class="field">
+          <label for="sf-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="sf-name"
+            type="text"
+            placeholder="e.g. Faizan Khan"
+            autocomplete="name"
+            [formField]="userForm.name"
+          />
+          <div class="state-pills">
+            <span class="pill" [class.pill--info]="userForm.name().touched()">Touched: {{ userForm.name().touched() }}</span>
+            <span class="pill" [class.pill--info]="userForm.name().dirty()">Dirty: {{ userForm.name().dirty() }}</span>
+            <span class="pill" [class.pill--ok]="userForm.name().valid()" [class.pill--err]="userForm.name().touched() && userForm.name().invalid()">
+              {{ userForm.name().valid() ? 'Valid' : 'Invalid' }}
+            </span>
+          </div>
+          @if (userForm.name().touched() && userForm.name().invalid()) {
+            @for (error of userForm.name().errors(); track error) {
+              <p class="error">{{ error.message }}</p>
+            }
+          }
+        </div>
+
+        <div class="field">
+          <label for="sf-email">Email Address <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="sf-email"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            [formField]="userForm.email"
+          />
+          <div class="state-pills">
+            <span class="pill" [class.pill--info]="userForm.email().touched()">Touched: {{ userForm.email().touched() }}</span>
+            <span class="pill" [class.pill--info]="userForm.email().dirty()">Dirty: {{ userForm.email().dirty() }}</span>
+            <span class="pill" [class.pill--ok]="userForm.email().valid()" [class.pill--err]="userForm.email().touched() && userForm.email().invalid()">
+              {{ userForm.email().valid() ? 'Valid' : 'Invalid' }}
+            </span>
+          </div>
+          @if (userForm.email().touched() && userForm.email().invalid()) {
+            @for (error of userForm.email().errors(); track error) {
+              <p class="error">{{ error.message }}</p>
+            }
+          }
+        </div>
+
+        <button type="submit" class="btn" [disabled]="userForm().submitting()">
+          {{ userForm().submitting() ? 'Submitting...' : 'Submit' }}
+        </button>
+      </form>
+
+      <pre>Live model: name="{{ userModel().name }}" | email="{{ userModel().email }}" | form valid: {{ userForm().valid() }}</pre>
+
+      @if (submittedData(); as data) {
+        <pre>Submitted: name="{{ data.name }}" | email="{{ data.email }}"</pre>
+      }
+    </section>
