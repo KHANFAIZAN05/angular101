@@ -1,0 +1,41 @@
+<section class="card">
+  <div class="card-head">
+    <h1>1. httpResource()</h1>
+    <span class="pill pill--ok">Interceptors: YES</span>
+  </div>
+  <p class="muted">
+    <code>httpResource()</code> handles the GET; two functional interceptors handle auth and errors.
+  </p>
+
+  <div class="controls">
+    <button type="button" class="btn" (click)="loadMore()">
+      Load +5 posts (current: {{ limit() }})
+    </button>
+    <button type="button" class="btn btn-danger" (click)="test404()">
+      Trigger real 404
+    </button>
+    <button type="button" class="btn" (click)="reset()">
+      Reset
+    </button>
+    <button type="button" class="btn" (click)="posts.reload()">
+      Reload
+    </button>
+  </div>
+
+  <pre class="readout">status: {{ posts.status() }} | statusCode: {{ posts.statusCode() }} | hasValue: {{ posts.hasValue() }} | error: {{ posts.error()?.message ?? 'none' }}</pre>
+
+  @if (posts.isLoading()) {
+    <p class="muted">Loading posts...</p>
+  } @else if (posts.error(); as err) {
+    <p class="error-banner" role="alert">{{ err.message }}</p>
+  } @else if (posts.hasValue()) {
+    <ul class="list">
+      @for (post of posts.value(); track post.id) {
+        <li class="list-item">
+          <strong>#{{ post.id }} {{ post.title }}</strong>
+          <p class="item-summary">{{ post.body }}</p>
+        </li>
+      }
+    </ul>
+  }
+</section>

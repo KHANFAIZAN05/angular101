@@ -1,0 +1,33 @@
+<section class="card">
+  <div class="card-head">
+    <h1>4. HttpClient + async pipe</h1>
+    <span class="pill pill--ok">Interceptors: YES</span>
+  </div>
+  <p class="muted">
+    Template subscribes with <code>list$ | async</code> and auto-unsubscribes on destroy.
+  </p>
+
+  <div class="controls">
+    <button type="button" class="btn" (click)="loadMore()">Load +5 posts ({{ limit() }})</button>
+    <button type="button" class="btn btn-danger" (click)="test404()">Trigger 404</button>
+    <button type="button" class="btn" (click)="reset()">Reset</button>
+    <button type="button" class="btn" (click)="reload()">Reload</button>
+  </div>
+
+  <pre class="readout">loading: {{ loading() }} | error: {{ error() || 'none' }}</pre>
+
+  @if (loading()) {
+    <p class="muted">Loading posts...</p>
+  } @else if (error()) {
+    <p class="error-banner" role="alert">{{ error() }}</p>
+  } @else if (list$ | async; as posts) {
+    <ul class="list">
+      @for (post of posts; track post.id) {
+        <li class="list-item">
+          <strong>#{{ post.id }} {{ post.title }}</strong>
+          <p class="item-summary">{{ post.body }}</p>
+        </li>
+      }
+    </ul>
+  }
+</section>

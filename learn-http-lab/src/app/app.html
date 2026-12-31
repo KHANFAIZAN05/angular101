@@ -1,0 +1,31 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" routerLink="/http-resource">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12h16" />
+          <path d="M14 6l6 6-6 6" />
+          <circle cx="5" cy="12" r="2" fill="currentColor" stroke="none" />
+        </svg>
+      </span>
+      <span>Api<span class="brand-accent">Lab</span></span>
+    </a>
+
+    <span class="header-tag">7 ways to fetch data</span>
+  </div>
+</header>
+
+<main class="page">
+  <nav class="tabs-bar" aria-label="Data fetching techniques">
+    <a routerLink="/http-resource" routerLinkActive="active" ariaCurrentWhenActive="page">1. httpResource</a>
+    <a routerLink="/rx-resource" routerLinkActive="active" ariaCurrentWhenActive="page">2. rxResource + Observable</a>
+    <a routerLink="/resource" routerLinkActive="active" ariaCurrentWhenActive="page">3. resource + Promise</a>
+    <a routerLink="/http-async" routerLinkActive="active" ariaCurrentWhenActive="page">4. HttpClient + async</a>
+    <a routerLink="/http-to-signal" routerLinkActive="active" ariaCurrentWhenActive="page">5. HttpClient + toSignal</a>
+    <a routerLink="/http-subscribe" routerLinkActive="active" ariaCurrentWhenActive="page">6. HttpClient + subscribe</a>
+    <a routerLink="/fetch-await" routerLinkActive="active" ariaCurrentWhenActive="page">7. Native fetch</a>
+  </nav>
+
+  <router-outlet />
+</main>

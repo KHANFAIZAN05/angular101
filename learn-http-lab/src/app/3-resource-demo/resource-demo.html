@@ -1,0 +1,33 @@
+<section class="card">
+  <div class="card-head">
+    <h1>3. resource() + fetch()</h1>
+    <span class="pill pill--warn">Interceptors: NO</span>
+  </div>
+  <p class="muted">
+    Promise-based <code>resource()</code> using native <code>fetch()</code> and built-in <code>abortSignal</code> cancellation.
+  </p>
+
+  <div class="controls">
+    <button type="button" class="btn" (click)="loadMore()">Load +5 posts ({{ limit() }})</button>
+    <button type="button" class="btn btn-danger" (click)="test404()">Trigger 404</button>
+    <button type="button" class="btn" (click)="reset()">Reset</button>
+    <button type="button" class="btn" (click)="posts.reload()">Reload</button>
+  </div>
+
+  <pre class="readout">status: {{ posts.status() }} | hasValue: {{ posts.hasValue() }} | error: {{ posts.error()?.message ?? 'none' }}</pre>
+
+  @if (posts.isLoading()) {
+    <p class="muted">Loading posts...</p>
+  } @else if (posts.error(); as err) {
+    <p class="error-banner" role="alert">{{ err.message }}</p>
+  } @else if (posts.hasValue()) {
+    <ul class="list">
+      @for (post of posts.value(); track post.id) {
+        <li class="list-item">
+          <strong>#{{ post.id }} {{ post.title }}</strong>
+          <p class="item-summary">{{ post.body }}</p>
+        </li>
+      }
+    </ul>
+  }
+</section>
