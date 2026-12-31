@@ -4,9 +4,10 @@
 
 **Live Demo (TaskLab):** [https://khanfaizan05.github.io/angular101/](https://khanfaizan05.github.io/angular101/)  
 **RouteLab (`angular-routing` branch):** [https://khanfaizan05.github.io/angular101/routing/](https://khanfaizan05.github.io/angular101/routing/)  
-**RxjsLab (`angular-rxjs` branch):** [https://khanfaizan05.github.io/angular101/rxjs/](https://khanfaizan05.github.io/angular101/rxjs/)
+**RxjsLab (`angular-rxjs` branch):** [https://khanfaizan05.github.io/angular101/rxjs/](https://khanfaizan05.github.io/angular101/rxjs/)  
+**ApiLab (`angular-api-integration` branch):** [https://khanfaizan05.github.io/angular101/api-integrations/](https://khanfaizan05.github.io/angular101/api-integrations/)
 
-Both apps are deployed **side by side** on GitHub Pages from the same repository without overwriting each other.
+All four apps are deployed **side by side** on GitHub Pages from the same repository without overwriting each other.
 
 A focused Angular 22 application on the `main` branch covering core Angular fundamentals — standalone components, signals, services & DI, custom pipes, attribute & structural directives, event/property bindings, control flow, and a matte dark/light UI theme.
 
@@ -67,7 +68,7 @@ flowchart LR
 ```text
 .
 ├── .github/workflows/
-│   └── deploy.yml                    # Combined build & GitHub Pages deploy (/ and /routing/)
+│   └── deploy.yml                    # Combined build & GitHub Pages deploy (/, /routing/, /rxjs/, /api-integrations/)
 ├── README.md
 ├── angular.json
 ├── package.json
@@ -121,12 +122,13 @@ npx ng build --configuration production --base-href /angular101/
 
 ## CI/CD Pipeline
 
-The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs on every push to `main` (and when dispatched by `angular-routing`'s CI workflow or manually via `workflow_dispatch`):
+The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs on every push to `main` (and when dispatched by branch CI workflows or manually via `workflow_dispatch`):
 
-1. **Checkout** `main` (TaskLab), `angular-routing` (RouteLab), and `angular-rxjs` (RxjsLab).
+1. **Checkout** `main` (TaskLab), `angular-routing` (RouteLab), `angular-rxjs` (RxjsLab), and `angular-api-integration` (ApiLab).
 2. **Setup Node 24** (`actions/setup-node@v7`) with npm caching.
 3. **Install & Build TaskLab** at root (`--base-href /angular101/`).
 4. **Install, Test & Build RouteLab** inside `_angular-routing/learn-angular-routing` (`--base-href /angular101/routing/`).
 5. **Install, Test & Build RxjsLab** inside `_angular-rxjs/doc-search-workbench` (`--base-href /angular101/rxjs/`).
-6. **Combine & SPA Fallback** copies TaskLab to `_site/`, RouteLab to `_site/routing/`, RxjsLab to `_site/rxjs/`, and builds a smart root `404.html` that routes `/angular101/routing/*` deep links into RouteLab while keeping TaskLab fallbacks intact.
-7. **Deploy** the single combined artifact to GitHub Pages (`actions/deploy-pages@v5`).
+6. **Install, Test & Build ApiLab** inside `_angular-api-integration/learn-http-lab` (`--base-href /angular101/api-integrations/`).
+7. **Combine & SPA Fallback** copies TaskLab to `_site/`, RouteLab to `_site/routing/`, RxjsLab to `_site/rxjs/`, ApiLab to `_site/api-integrations/`, and builds a smart root `404.html` that routes `/angular101/routing/*` and `/angular101/api-integrations/*` deep links back into their respective apps.
+8. **Deploy** the single combined artifact to GitHub Pages (`actions/deploy-pages@v5`).

@@ -36,6 +36,12 @@ jobs:
           ref: angular-rxjs
           path: _angular-rxjs
 
+      - name: Checkout angular-api-integration (ApiLab app)
+        uses: actions/checkout@v7
+        with:
+          ref: angular-api-integration
+          path: _angular-api-integration
+
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
@@ -61,17 +67,25 @@ jobs:
           npx ng test --watch=false
           npx ng build --configuration production --base-href /angular101/rxjs/
 
+      - name: Install, test & build ApiLab app (/api-integrations/)
+        working-directory: _angular-api-integration/learn-http-lab
+        run: |
+          npm ci
+          npx ng test --watch=false
+          npx ng build --configuration production --base-href /angular101/api-integrations/
+
       - name: Combine all apps into Pages artifact
         run: |
           rm -rf _site
-          mkdir -p _site/routing _site/rxjs
+          mkdir -p _site/routing _site/rxjs _site/api-integrations
           cp -r dist/learn-angular-101/browser/* _site/
           cp -r _angular-routing/learn-angular-routing/dist/learn-angular-routing/browser/* _site/routing/
           cp -r _angular-rxjs/doc-search-workbench/dist/doc-search-workbench/browser/* _site/rxjs/
+          cp -r _angular-api-integration/learn-http-lab/dist/learn-http-lab/browser/* _site/api-integrations/
           node <<'EOF'
           const fs = require('fs');
           const html = fs.readFileSync('_site/index.html', 'utf8');
-          const snippet = '<script>if(location.pathname.startsWith("/angular101/routing/")){sessionStorage.setItem("gh-spa-redirect",location.pathname+location.search+location.hash);location.replace("/angular101/routing/");}</script>';
+          const snippet = '<script>for(const b of ["/angular101/routing/","/angular101/api-integrations/"]){if(location.pathname.startsWith(b)){sessionStorage.setItem("gh-spa-redirect",location.pathname+location.search+location.hash);location.replace(b);break;}}</script>';
           fs.writeFileSync('_site/404.html', html.replace('<head>', '<head>' + snippet));
           EOF
 
